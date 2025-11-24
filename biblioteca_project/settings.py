@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -79,8 +80,15 @@ WSGI_APPLICATION = 'biblioteca_project.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': 'biblioteca_db.db',
+        'ENGINE': 'mssql',
+        'NAME': os.environ.get('DB_NAME', 'biblioteca_db'),
+        'USER': os.environ.get('DB_USER', 'sa'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', '2671999Cih'),
+        'HOST': os.environ.get('DB_HOST', 'CMSACMP0086\\MYSQL22'),       
+        'OPTIONS': {
+            'driver': 'ODBC Driver 17 for SQL Server',#se debe especificar el drive
+            'Trusted_Connection': 'yes',
+        }
     }
 }
 
